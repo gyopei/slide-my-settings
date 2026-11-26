@@ -1,0 +1,23 @@
+{
+  "name": "slidev-my-settings",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "dev:apple": "slidev slides.md -t apple-basic --open",
+    "dev:default": "slidev slides.md -t default --open",
+    "dev:slop": "slidev examples/slop.md --open",
+    "build": "slidev build slides.md",
+    "export": "slidev export slides.md",
+    "shot": "slidev export slides.md --format png --output out/slides",
+    "shot:all": "npm run shot && slidev export examples/slop.md --format png --output out/slop",
+    "dev:seriph": "slidev slides.md -t seriph --open"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^53.1.0",
+    "@slidev/theme-apple-basic": "^0.25.1",
+    "@slidev/theme-default": "^0.25.0",
+    "@slidev/theme-seriph": "^0.25.0",
+    "playwright-chromium": "^1.65.1"
+  }
+}

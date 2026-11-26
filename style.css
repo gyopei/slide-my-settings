@@ -1,0 +1,73 @@
+/* default テーマの上に乗せる最小限の調整。ここ以外で装飾しない */
+
+:root {
+  /* アクセントは 1 色だけ。落ち着いた青緑 */
+  --accent: #2f7d79;
+  --slidev-theme-primary: var(--accent);
+  /* 既定 12px は勉強会の後ろの席から読めない */
+  --slidev-code-font-size: 16px;
+  --slidev-code-line-height: 1.6;
+  --slidev-code-padding: 1rem 1.25rem;
+}
+
+.slidev-layout {
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+
+  h1,
+  h2,
+  h3 {
+    @apply font-700;
+    /* 和文見出しを文節単位で改行する（Chrome 119+、lang=ja が必要） */
+    word-break: auto-phrase;
+    text-wrap: balance;
+  }
+
+  h1 {
+    @apply text-4xl mb-6;
+  }
+
+  p,
+  li {
+    @apply text-lg;
+  }
+
+  li {
+    @apply my-2;
+  }
+
+  strong {
+    @apply font-700;
+    color: var(--accent);
+  }
+
+  /* インラインコードは淡い背景で控えめに */
+  :not(pre) > code {
+    @apply px-1.5 py-0.5 rounded text-[0.9em];
+    background: #2f7d7914;
+    color: inherit;
+  }
+
+  table {
+    @apply text-lg;
+  }
+}
+
+/* 通常スライドの見出し左に短いアクセント線 */
+.slidev-layout.default h1,
+.slidev-layout.two-cols-header h1 {
+  border-left: 6px solid var(--accent);
+  @apply pl-4;
+}
+
+.slidev-layout.cover h1 {
+  @apply text-5xl leading-tight;
+}
+
+.slidev-layout.cover p {
+  @apply opacity-60;
+}
+
+.slidev-layout.statement h1 {
+  @apply text-5xl leading-snug;
+}
